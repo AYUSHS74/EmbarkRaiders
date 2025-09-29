@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://bcelvv7y87q6e"]
+
+[ext_resource type="Script" uid="uid://c1uv0vugsoji4" path="res://Scripts/scraps.gd" id="1_142wp"]
+[ext_resource type="Texture2D" uid="uid://b7hfrs2vy0khe" path="res://Assets/TileMaps/SpaceShip/Saw.png" id="2_78kir"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h4813"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_142wp"]
+radius = 15.0
+
+[node name="Scraps" type="RigidBody2D"]
+collision_mask = 3
+script = ExtResource("1_142wp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.19209e-07, 0)
+scale = Vector2(0.0553221, 0.0547091)
+texture = ExtResource("2_78kir")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_h4813")
+
+[node name="PickupZone" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupZone"]
+shape = SubResource("CircleShape2D_142wp")

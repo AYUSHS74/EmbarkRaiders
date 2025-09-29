@@ -1,0 +1,100 @@
+[gd_scene load_steps=8 format=3 uid="uid://d1hcu8b5lru3t"]
+
+[ext_resource type="Script" uid="uid://cr8mucq8wijry" path="res://Scripts/extraction_point.gd" id="1_3sxrf"]
+[ext_resource type="AudioStream" uid="uid://752mnmdosa5u" path="res://Assets/Sound/Extraction/alien-alert-noise-287332.mp3" id="2_t02tp"]
+[ext_resource type="FontFile" uid="uid://cy033040lctc1" path="res://Assets/Font/BoldPixels.ttf" id="3_dwdkr"]
+[ext_resource type="FontFile" uid="uid://dwvta12u1tumh" path="res://Assets/Font/wheaton capitals.otf" id="4_qdsvr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jswbd"]
+size = Vector2(68, 75)
+
+[sub_resource type="Gradient" id="Gradient_t02tp"]
+offsets = PackedFloat32Array(0, 0.843206)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dwdkr"]
+gradient = SubResource("Gradient_t02tp")
+fill = 1
+fill_from = Vector2(0.487179, 0.491453)
+
+[node name="ExtractionPoint" type="Area2D"]
+collision_mask = 3
+script = ExtResource("1_3sxrf")
+max_extraction_cost = 26
+hearing_range = 425.0
+ping_interval = 1.5
+extraction_scene_path = "res://Scenes/return_scene.tscn"
+interaction_prompt_text = "[E] Extract"
+active_sound = ExtResource("2_t02tp")
+active_sound_volume_db = 2.75
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_jswbd")
+
+[node name="DurationTimer" type="Timer" parent="."]
+
+[node name="PingTimer" type="Timer" parent="."]
+
+[node name="LoopingSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+
+[node name="InteractionLabel" type="Label" parent="."]
+z_index = 10
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 30.0
+offset_bottom = 7.0
+grow_horizontal = 2
+scale = Vector2(0.6, 0.6)
+theme_override_colors/font_color = Color(0.94902, 0.87451, 0.054902, 1)
+theme_override_fonts/font = ExtResource("3_dwdkr")
+theme_override_font_sizes/font_size = 22
+text = "ok"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(2, -0.500001)
+scale = Vector2(1.3125, 1.20313)
+texture = SubResource("GradientTexture2D_dwdkr")
+
+[node name="ReadyLabel" type="Label" parent="."]
+z_index = 6
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1.0
+offset_top = -16.0
+offset_right = 44.0
+offset_bottom = 7.0
+grow_horizontal = 2
+scale = Vector2(0.6, 0.6)
+theme_override_colors/font_color = Color(0, 0.956863, 0, 1)
+theme_override_fonts/font = ExtResource("3_dwdkr")
+theme_override_font_sizes/font_size = 22
+text = "check"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExtractionReadyTimer" type="Timer" parent="."]
+
+[node name="ExtractionTimerLabel" type="Label" parent="."]
+z_index = 6
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -54.0
+offset_right = 5.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+theme_override_fonts/font = ExtResource("4_qdsvr")
+theme_override_font_sizes/font_size = 12
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://duv4ss0x7qay4"]
+
+[ext_resource type="Script" uid="uid://cjoi567bplp6i" path="res://Scripts/enemy_bullet.gd" id="1_54jiv"]
+[ext_resource type="Texture2D" uid="uid://dgx6jgrx6h0tc" path="res://Assets/Laser Sprites/59.png" id="1_tcvu8"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_54jiv"]
+radius = 7.5
+height = 28.3333
+
+[node name="EnemyBullet" type="Node2D"]
+scale = Vector2(1.2, 1.2)
+script = ExtResource("1_54jiv")
+damage = 12
+explosion_radius = 45.0
+explosion_strength = 350.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-4.76837e-07, 0)
+scale = Vector2(0.103541, 0.0858209)
+texture = ExtResource("1_tcvu8")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-1.19209e-06, -0.5)
+scale = Vector2(2, 1.45)
+
+[node name="DamageZone" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_54jiv")
+
+[node name="WallDetector" type="RayCast2D" parent="."]
+target_position = Vector2(10, 0)
+
+[connection signal="body_entered" from="DamageZone" to="." method="_on_damage_zone_body_entered"]

@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://bsm3agborsdk6"]
+
+[ext_resource type="Texture2D" uid="uid://b7hfrs2vy0khe" path="res://Assets/TileMaps/SpaceShip/Saw.png" id="1_5jqsx"]
+[ext_resource type="Script" uid="uid://cl2m6agg5ft7w" path="res://Scripts/destructable.gd" id="1_yeb7n"]
+[ext_resource type="PackedScene" uid="uid://vne4aguhw2fc" path="res://Scenes/gravity_puller.tscn" id="2_u6ora"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5jqsx"]
+
+[node name="destructable" type="StaticBody2D"]
+collision_layer = 2
+script = ExtResource("1_yeb7n")
+gravity_puller_scene = ExtResource("2_u6ora")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1.90735e-06)
+scale = Vector2(0.0483193, 0.049169)
+texture = ExtResource("1_5jqsx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5jqsx")

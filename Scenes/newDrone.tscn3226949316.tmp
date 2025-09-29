@@ -1,0 +1,147 @@
+[gd_scene load_steps=16 format=3 uid="uid://cc1j3ptp6ufyb"]
+
+[ext_resource type="Script" uid="uid://btoc2x20kmch8" path="res://Scripts/new_drone.gd" id="1_dkck6"]
+[ext_resource type="Texture2D" uid="uid://dw58xb4vhdqms" path="res://Assets/sprites/slime_purple.png" id="2_1q8ut"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1iqi"]
+atlas = ExtResource("2_1q8ut")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1xfl"]
+atlas = ExtResource("2_1q8ut")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bs177"]
+atlas = ExtResource("2_1q8ut")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uolk3"]
+atlas = ExtResource("2_1q8ut")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7wwm"]
+atlas = ExtResource("2_1q8ut")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb5b0"]
+atlas = ExtResource("2_1q8ut")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tho3u"]
+atlas = ExtResource("2_1q8ut")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsckt"]
+atlas = ExtResource("2_1q8ut")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vffso"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1iqi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1xfl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bs177")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uolk3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7wwm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb5b0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tho3u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsckt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p55c4"]
+radius = 6.08276
+
+[sub_resource type="Gradient" id="Gradient_1q8ut"]
+offsets = PackedFloat32Array(0, 0.850174)
+colors = PackedColorArray(1, 0.273989, 0.21327, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_p55c4"]
+gradient = SubResource("Gradient_1q8ut")
+fill = 1
+fill_from = Vector2(0.491453, 0.495726)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1q8ut"]
+radius = 37.6563
+
+[node name="drone" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+collision_mask = 3
+motion_mode = 1
+safe_margin = 0.1
+script = ExtResource("1_dkck6")
+health_regen_delay = 15.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.377919, 0.377919, 0.377919, 1)
+position = Vector2(0, -4)
+sprite_frames = SubResource("SpriteFrames_vffso")
+autoplay = "default"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_postprocessing = 1
+avoidance_enabled = true
+radius = 15.0
+debug_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_p55c4")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.75
+autostart = true
+
+[node name="Rays" type="Node2D" parent="."]
+
+[node name="RayMiddle" type="RayCast2D" parent="Rays"]
+rotation = -4.71239
+target_position = Vector2(80, 0)
+collision_mask = 2
+
+[node name="RayLeft" type="RayCast2D" parent="Rays"]
+rotation = -4.27606
+target_position = Vector2(80, 0)
+collision_mask = 2
+
+[node name="RayRight" type="RayCast2D" parent="Rays"]
+rotation = 1.13446
+target_position = Vector2(80, 0)
+collision_mask = 2
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, 26)
+energy = 5.5
+shadow_enabled = true
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_p55c4")
+texture_scale = 1.5
+
+[node name="GravitationPull" type="Area2D" parent="."]
+gravity_point = true
+gravity_point_center = Vector2(0, 0)
+gravity_direction = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravitationPull"]
+shape = SubResource("CircleShape2D_1q8ut")
+
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://dvy3dt25v0cqt"]
+
+[ext_resource type="Script" uid="uid://dd0ji6cq5abrb" path="res://Scripts/bullet.gd" id="1_oduel"]
+[ext_resource type="Texture2D" uid="uid://bmlvdoxy50q7n" path="res://Assets/Laser Sprites/19.png" id="2_oduel"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oduel"]
+radius = 3.0
+height = 26.0
+
+[node name="Bullet" type="Node2D"]
+script = ExtResource("1_oduel")
+explosion_radius = 40.0
+explosion_strength = 500.0
+bullet_damage = 18
+speed = 310
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.140693, 0.094697)
+texture = ExtResource("2_oduel")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-1.90735e-06, -0.499999)
+scale = Vector2(2.9, 2.85)
+
+[node name="damage_zone" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_zone"]
+position = Vector2(-2, 0)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_oduel")
+
+[node name="wall_detector" type="RayCast2D" parent="."]
+target_position = Vector2(10, 0)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="damage_zone" to="." method="_on_damage_zone_body_entered"]

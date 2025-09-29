@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://br7f0loc3ohfl"]
+
+[ext_resource type="Texture2D" uid="uid://brtyjlikt7svo" path="res://Assets/Envrionment/pixelart Chest pack/blue box ofzo.png" id="1_0ipmj"]
+[ext_resource type="Script" uid="uid://b2v74rnk7rg35" path="res://Scripts/loot_box.gd" id="1_bej16"]
+[ext_resource type="PackedScene" uid="uid://bcelvv7y87q6e" path="res://Scenes/scraps.tscn" id="2_w1fu2"]
+[ext_resource type="PackedScene" uid="uid://b7ncqyv3jaqlv" path="res://Scenes/health_loot.tscn" id="3_7wk3s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bej16"]
+size = Vector2(21, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bej16"]
+
+[node name="LootBox" type="RigidBody2D" groups=["Rigids"]]
+collision_layer = 7
+collision_mask = 3
+mass = 5.5
+script = ExtResource("1_bej16")
+loot_scenes = Array[PackedScene]([ExtResource("2_w1fu2"), ExtResource("3_7wk3s")])
+interaction_range = 45.0
+final_gravity_scale_multiplier = 0.1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-0.53125, -0.15625)
+scale = Vector2(1.31641, 1.26953)
+texture = ExtResource("1_0ipmj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_bej16")
+
+[node name="InteractionZone" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
+shape = SubResource("CircleShape2D_bej16")
+
+[node name="InteractionLabel" type="Label" parent="."]
+anchors_preset = -1
+anchor_right = 0.5
+offset_left = -26.0
+offset_top = -24.0
+offset_right = 79.0
+offset_bottom = -1.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+text = "[E] to Interact"
+horizontal_alignment = 1
+vertical_alignment = 1

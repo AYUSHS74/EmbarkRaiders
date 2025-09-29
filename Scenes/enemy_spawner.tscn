@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cbha80cc1q7if"]
+
+[ext_resource type="Script" uid="uid://cbmle0okaqdn0" path="res://Scripts/enemy_spawner.gd" id="1_4l55s"]
+[ext_resource type="PackedScene" uid="uid://cc1j3ptp6ufyb" path="res://Scenes/newDrone.tscn" id="2_8h7h8"]
+[ext_resource type="PackedScene" uid="uid://bq6gqefeoh3qf" path="res://Scenes/rolling_exploder.tscn" id="3_cdqhx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1x4no"]
+size = Vector2(112, 75.5)
+
+[node name="EnemySpawner" type="Area2D"]
+position = Vector2(1, 0)
+script = ExtResource("1_4l55s")
+enemy_scenes = Array[PackedScene]([ExtResource("2_8h7h8"), ExtResource("3_cdqhx")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-56, -36.75)
+shape = SubResource("RectangleShape2D_1x4no")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="SpawnPoints" type="Node" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-90, -39)
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-25, -38)
+
+[node name="Marker2D3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-55, -37)

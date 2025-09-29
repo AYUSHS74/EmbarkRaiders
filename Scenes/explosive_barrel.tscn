@@ -1,0 +1,312 @@
+[gd_scene load_steps=70 format=3 uid="uid://bx4ol3lnla4eh"]
+
+[ext_resource type="Script" uid="uid://bp1l6bkd56xmr" path="res://Scripts/explosive_barrel.gd" id="1_apnuf"]
+[ext_resource type="Texture2D" uid="uid://yaswbmbrukko" path="res://Assets/TileMaps/SpaceShip/Barrel (1).png" id="2_bh0sq"]
+[ext_resource type="Texture2D" uid="uid://dkqbagdwgtga" path="res://Assets/UIs/healthbarUnder.png" id="3_5xs8d"]
+[ext_resource type="Texture2D" uid="uid://3kktbriwtees" path="res://Assets/UIs/healthbarProgress.png" id="4_60egv"]
+[ext_resource type="Script" uid="uid://cwsw34a7xxp1p" path="res://Scripts/rigidbody_progress_bar.gd" id="5_60egv"]
+[ext_resource type="Texture2D" uid="uid://c7cvjng6eh826" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_000.png" id="6_3c4f7"]
+[ext_resource type="Texture2D" uid="uid://bjd4r40l41i5" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_001.png" id="7_laina"]
+[ext_resource type="Texture2D" uid="uid://d2yaveefi522g" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_002.png" id="8_iatmh"]
+[ext_resource type="Texture2D" uid="uid://g2xak4mkp1lw" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_003.png" id="9_lqpqq"]
+[ext_resource type="Texture2D" uid="uid://u4j2xdejmkmi" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_004.png" id="10_2oto8"]
+[ext_resource type="Texture2D" uid="uid://b0osnm6cf2r13" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_005.png" id="11_lonas"]
+[ext_resource type="Texture2D" uid="uid://8caphowx2oa6" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_006.png" id="12_cjrot"]
+[ext_resource type="Texture2D" uid="uid://df4yv0ouhao4t" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_007.png" id="13_4wolq"]
+[ext_resource type="Texture2D" uid="uid://bwh66dm8dt5ag" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_008.png" id="14_1d4yc"]
+[ext_resource type="Texture2D" uid="uid://b4qgsyeqb7euw" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_009.png" id="15_anowr"]
+[ext_resource type="Texture2D" uid="uid://bjbayyroxn6tv" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_010.png" id="16_f543p"]
+[ext_resource type="Texture2D" uid="uid://b11uoo1tohfsf" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_011.png" id="17_cvhws"]
+[ext_resource type="Texture2D" uid="uid://ckp73i7mdbap8" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_012.png" id="18_iwcgg"]
+[ext_resource type="Texture2D" uid="uid://2ui0ab4lm2aq" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_013.png" id="19_b2dk4"]
+[ext_resource type="Texture2D" uid="uid://befojccu8beit" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_014.png" id="20_aaeji"]
+[ext_resource type="Texture2D" uid="uid://djhd3nr5ffokp" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_015.png" id="21_oh0vd"]
+[ext_resource type="Texture2D" uid="uid://d4h2cgninnd2d" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_016.png" id="22_f1gsy"]
+[ext_resource type="Texture2D" uid="uid://fg4daflrhfvi" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_017.png" id="23_hx3k2"]
+[ext_resource type="Texture2D" uid="uid://qjf3j78qs74q" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_018.png" id="24_ps3dn"]
+[ext_resource type="Texture2D" uid="uid://bkeahe7answk5" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_019.png" id="25_vgq86"]
+[ext_resource type="Texture2D" uid="uid://bedgdiom1tarp" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_020.png" id="26_w5m6r"]
+[ext_resource type="Texture2D" uid="uid://bhhqc4rk3iija" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_021.png" id="27_tokfi"]
+[ext_resource type="Texture2D" uid="uid://dscj1g112fbco" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_022.png" id="28_hs2ad"]
+[ext_resource type="Texture2D" uid="uid://6gugql81ob4i" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_023.png" id="29_0a1vv"]
+[ext_resource type="Texture2D" uid="uid://dih0beui6p2yc" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_024.png" id="30_1sefk"]
+[ext_resource type="Texture2D" uid="uid://bf6xvpkh6vldr" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_025.png" id="31_86hk1"]
+[ext_resource type="Texture2D" uid="uid://ccs8kq7rh6bdt" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_026.png" id="32_qc7of"]
+[ext_resource type="Texture2D" uid="uid://cbcr703g413qs" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_027.png" id="33_m5n7u"]
+[ext_resource type="Texture2D" uid="uid://bfnr1or0qlua3" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_028.png" id="34_cehpx"]
+[ext_resource type="Texture2D" uid="uid://bt7kn1usii3ww" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_029.png" id="35_n2tqs"]
+[ext_resource type="Texture2D" uid="uid://cv7crss26yclr" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_030.png" id="36_3b66m"]
+[ext_resource type="Texture2D" uid="uid://blucsvf6cg061" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_031.png" id="37_ya3rs"]
+[ext_resource type="Texture2D" uid="uid://bpoomn5fyruh5" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_032.png" id="38_2teml"]
+[ext_resource type="Texture2D" uid="uid://npgpvysesiom" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_033.png" id="39_lcxbg"]
+[ext_resource type="Texture2D" uid="uid://7kqf4ghwl4mv" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_034.png" id="40_q11h3"]
+[ext_resource type="Texture2D" uid="uid://b7crufdfjqf0m" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_035.png" id="41_7vocr"]
+[ext_resource type="Texture2D" uid="uid://6h1dskd865b8" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_036.png" id="42_rssph"]
+[ext_resource type="Texture2D" uid="uid://dlwhky4uqckc8" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_037.png" id="43_eohcb"]
+[ext_resource type="Texture2D" uid="uid://cxf5x63xm6y7l" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_038.png" id="44_r51bt"]
+[ext_resource type="Texture2D" uid="uid://d384ip3smo61m" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_039.png" id="45_vfauf"]
+[ext_resource type="Texture2D" uid="uid://bxpeu2lkogr1s" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_040.png" id="46_6q861"]
+[ext_resource type="Texture2D" uid="uid://jwlrkdppnc5w" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_041.png" id="47_vpjfh"]
+[ext_resource type="Texture2D" uid="uid://x53lx6ciww3d" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_042.png" id="48_6h30r"]
+[ext_resource type="Texture2D" uid="uid://dy3f7pnayypu" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_043.png" id="49_f662i"]
+[ext_resource type="Texture2D" uid="uid://cqdh0fxsslbob" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_044.png" id="50_jdxb0"]
+[ext_resource type="Texture2D" uid="uid://bf4cmsctwj7t0" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_045.png" id="51_eq3rt"]
+[ext_resource type="Texture2D" uid="uid://1fwwye76ccba" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_046.png" id="52_wg2ro"]
+[ext_resource type="Texture2D" uid="uid://brnuim6csb14v" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_047.png" id="53_anurj"]
+[ext_resource type="Texture2D" uid="uid://pcm8d6dpf12" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_048.png" id="54_mx3hx"]
+[ext_resource type="Texture2D" uid="uid://de7yynoutsw8j" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_049.png" id="55_pi15n"]
+[ext_resource type="Texture2D" uid="uid://ccfsut8o6v7pt" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_050.png" id="56_cbx2u"]
+[ext_resource type="Texture2D" uid="uid://cghb37dd30ir6" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_051.png" id="57_qqk2l"]
+[ext_resource type="Texture2D" uid="uid://bagxo25c23emd" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_052.png" id="58_ei8lg"]
+[ext_resource type="Texture2D" uid="uid://d0tlunrw6edgg" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_053.png" id="59_6p2dy"]
+[ext_resource type="Texture2D" uid="uid://ctyw7nolanuol" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_054.png" id="60_lb5ue"]
+[ext_resource type="Texture2D" uid="uid://d0qa7bc2tdr6y" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_055.png" id="61_hekgo"]
+[ext_resource type="Texture2D" uid="uid://cnuoonwo14m2u" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_056.png" id="62_3vesg"]
+[ext_resource type="Texture2D" uid="uid://ccs5mudpl1ktu" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_057.png" id="63_utet4"]
+[ext_resource type="Texture2D" uid="uid://hwpp2j25vxoq" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_058.png" id="64_t5m6k"]
+[ext_resource type="Texture2D" uid="uid://dga5s3c5bi0sb" path="res://Assets/animatedSprites/explosions/1/Effect_Explosion_1_059.png" id="65_2hyeu"]
+[ext_resource type="AudioStream" uid="uid://c3sggic3c147u" path="res://Assets/Sound/Explosions/medium-explosion-40472 (mp3cut.net).mp3" id="66_laina"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bh0sq"]
+size = Vector2(18, 26)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bh0sq"]
+radius = 48.0104
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ifcu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_3c4f7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_laina")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_iatmh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_lqpqq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2oto8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_lonas")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_cjrot")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_4wolq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_1d4yc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_anowr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_f543p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_cvhws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_iwcgg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_b2dk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_aaeji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_oh0vd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_f1gsy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_hx3k2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ps3dn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_vgq86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_w5m6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_tokfi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_hs2ad")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_0a1vv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_1sefk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_86hk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_qc7of")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_m5n7u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_cehpx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_n2tqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_3b66m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_ya3rs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_2teml")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_lcxbg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_q11h3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_7vocr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_rssph")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_eohcb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_r51bt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_vfauf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_6q861")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_vpjfh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_6h30r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_f662i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_jdxb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_eq3rt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_wg2ro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_anurj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_mx3hx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_pi15n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_cbx2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_qqk2l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_ei8lg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_6p2dy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_lb5ue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_hekgo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_3vesg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_utet4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_t5m6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_2hyeu")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 60.0
+}]
+
+[node name="ExplosiveBarrel" type="RigidBody2D" groups=["Rigids"]]
+z_index = 2
+collision_layer = 6
+collision_mask = 3
+mass = 3.5
+script = ExtResource("1_apnuf")
+max_health = 75
+explosion_damage = 35
+explosion_radius = 62.0
+explosion_sound = ExtResource("66_laina")
+final_gravity_scale_multiplier = 0.1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 2.38419e-07)
+scale = Vector2(0.109463, 0.111345)
+texture = ExtResource("2_bh0sq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bh0sq")
+
+[node name="ExplosionZone" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionZone"]
+shape = SubResource("CircleShape2D_bh0sq")
+
+[node name="rigidbody_progress_bar" type="TextureProgressBar" parent="." node_paths=PackedStringArray("player")]
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 52.0
+offset_bottom = -8.0
+scale = Vector2(0.4, 0.4)
+texture_under = ExtResource("3_5xs8d")
+texture_progress = ExtResource("4_60egv")
+script = ExtResource("5_60egv")
+player = NodePath("..")
+
+[node name="Explosion" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.362186, 0.361219)
+sprite_frames = SubResource("SpriteFrames_5ifcu")
+animation = &"explosion"
+frame = 59
+frame_progress = 1.0
+
+[node name="SfxPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("66_laina")
+volume_db = -5.75
+
+[connection signal="animation_finished" from="Explosion" to="." method="_on_explosion_animation_finished"]

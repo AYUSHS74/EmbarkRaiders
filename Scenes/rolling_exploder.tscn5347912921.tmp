@@ -1,0 +1,151 @@
+[gd_scene load_steps=15 format=3 uid="uid://bq6gqefeoh3qf"]
+
+[ext_resource type="Script" uid="uid://brvpiswwnj5p5" path="res://Scripts/rolling_exploder.gd" id="1_1pwmy"]
+[ext_resource type="Script" uid="uid://cmphyphi1vhvg" path="res://Scenes/check.gd" id="2_qviyo"]
+[ext_resource type="Texture2D" uid="uid://c28226p41esaj" path="res://Assets/sprites/slime_green.png" id="2_sw2am"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qviyo"]
+radius = 34.0147
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qviyo"]
+atlas = ExtResource("2_sw2am")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s6ev"]
+atlas = ExtResource("2_sw2am")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlcr1"]
+atlas = ExtResource("2_sw2am")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hhol"]
+atlas = ExtResource("2_sw2am")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0h15l"]
+atlas = ExtResource("2_sw2am")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ngc7"]
+atlas = ExtResource("2_sw2am")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqohm"]
+atlas = ExtResource("2_sw2am")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7ecy"]
+atlas = ExtResource("2_sw2am")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ec2dk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qviyo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0s6ev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlcr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hhol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0h15l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ngc7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqohm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7ecy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sw2am"]
+radius = 6.0
+
+[node name="RollingExploder" type="CharacterBody2D"]
+collision_mask = 3
+script = ExtResource("1_1pwmy")
+chase_speed = 60.0
+vertical_chase_threshold = 100.0
+gravity = 40.0
+chase_duration = 100.0
+
+[node name="ExplosionZone" type="Area2D" parent="."]
+position = Vector2(-1, 0)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionZone"]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_qviyo")
+script = ExtResource("2_qviyo")
+
+[node name="PrimeRay" type="RayCast2D" parent="."]
+position = Vector2(0, 5)
+target_position = Vector2(10, 0)
+collision_mask = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ec2dk")
+autoplay = "default"
+frame = 7
+frame_progress = 0.811566
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_sw2am")
+
+[node name="VisionCone" type="Node2D" parent="."]
+
+[node name="RayUpFront" type="RayCast2D" parent="VisionCone"]
+rotation = -0.436332
+target_position = Vector2(100, 0)
+collision_mask = 2
+
+[node name="RayDownFront" type="RayCast2D" parent="VisionCone"]
+rotation = 0.436332
+target_position = Vector2(100, 0)
+collision_mask = 2
+
+[node name="RayForward" type="RayCast2D" parent="VisionCone"]
+target_position = Vector2(100, 0)
+collision_mask = 2
+
+[node name="RayUpBack" type="RayCast2D" parent="VisionCone"]
+rotation = 0.436332
+target_position = Vector2(-100, 0)
+collision_mask = 2
+
+[node name="RayDownBack" type="RayCast2D" parent="VisionCone"]
+rotation = -0.436332
+target_position = Vector2(-100, 0)
+collision_mask = 2
+
+[node name="RayBackward" type="RayCast2D" parent="VisionCone"]
+target_position = Vector2(-100, 0)
+collision_mask = 2
+
+[node name="ExplosionTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="FloorDetector" type="RayCast2D" parent="."]
+
+[node name="WallDetector" type="RayCast2D" parent="."]
+target_position = Vector2(25, 0)
+
+[connection signal="body_entered" from="ExplosionZone" to="." method="_on_explosion_zone_body_entered"]
+[connection signal="body_exited" from="ExplosionZone" to="." method="_on_explosion_zone_body_exited"]
+[connection signal="timeout" from="ExplosionTimer" to="." method="_on_explosion_timer_timeout"]

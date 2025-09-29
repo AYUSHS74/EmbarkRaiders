@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://csmqvy4ljnmc6"]
+
+[ext_resource type="Script" uid="uid://doqolx5wy754" path="res://Scripts/return_scene.gd" id="1_nv2of"]
+[ext_resource type="FontFile" uid="uid://cy033040lctc1" path="res://Assets/Font/BoldPixels.ttf" id="2_lf6sn"]
+
+[node name="ReturnScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nv2of")
+wait_time = 4.5
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0142752, 0.0142752, 0.0142752, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -254.0
+offset_top = -21.0
+offset_right = -28.0
+offset_bottom = 2.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.75, 2.75)
+theme_override_fonts/font = ExtResource("2_lf6sn")
+text = "Returning to HomeSpaceShip"
+
+[node name="Timer" type="Timer" parent="."]

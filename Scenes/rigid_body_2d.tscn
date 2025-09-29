@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3 uid="uid://0m4kxiveu211"]
+
+[ext_resource type="Script" uid="uid://ck3y637ltnn4t" path="res://Scripts/boxes.gd" id="1_cyd7m"]
+[ext_resource type="Texture2D" uid="uid://dg77ky86t8tvk" path="res://Assets/Envrionment/pixelart Chest pack/metal box 1.png" id="2_cyd7m"]
+[ext_resource type="AudioStream" uid="uid://c4ssxxhy82peu" path="res://Assets/Sound/boxes/wood-break-40011 (mp3cut.net).mp3" id="2_pxl7r"]
+[ext_resource type="Texture2D" uid="uid://dkqbagdwgtga" path="res://Assets/UIs/healthbarUnder.png" id="3_0vdwo"]
+[ext_resource type="Texture2D" uid="uid://3kktbriwtees" path="res://Assets/UIs/healthbarProgress.png" id="4_y3q18"]
+[ext_resource type="Script" uid="uid://cwsw34a7xxp1p" path="res://Scripts/rigidbody_progress_bar.gd" id="5_y3q18"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_21ylf"]
+friction = 0.9
+bounce = 0.01
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cyd7m"]
+size = Vector2(48, 48)
+
+[node name="Boxes" type="RigidBody2D" groups=["Rigids"]]
+z_index = 1
+collision_layer = 7
+collision_mask = 3
+mass = 1.25
+physics_material_override = SubResource("PhysicsMaterial_21ylf")
+script = ExtResource("1_cyd7m")
+destruction_sound = ExtResource("2_pxl7r")
+destruction_sound_volume_db = -24.0
+final_gravity_scale_multiplier = 0.1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.90735e-06, 1.90735e-06)
+scale = Vector2(1.3625, 1.3625)
+texture = ExtResource("2_cyd7m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_cyd7m")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." node_paths=PackedStringArray("player")]
+offset_left = -13.0
+offset_top = -18.0
+offset_right = 51.0
+offset_bottom = -8.0
+scale = Vector2(0.4, 0.4)
+texture_under = ExtResource("3_0vdwo")
+texture_progress = ExtResource("4_y3q18")
+script = ExtResource("5_y3q18")
+player = NodePath("..")
+
+[node name="SfxPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_pxl7r")
